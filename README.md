@@ -2,7 +2,7 @@
   <img src="./assets/hero.svg?v=1" alt="Nilankar Das Hero" width="800">
   <img src="./assets/about-life.svg?v=1" alt="Interests and Life" width="800">
   <img src="./assets/stack.svg?v=1" alt="Tech Stack Orbits" width="800">
-  <img src="./assets/id-dashboard.svg?v=1" alt="GitHub ID Dashboard" width="800">
+  <img src="./assets/id-dashboard.svg?v=2" alt="GitHub ID Dashboard" width="800">
 </div>
 
 <br>
