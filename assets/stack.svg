@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340">
+  <defs>
+    <style>
+      .stack-bg { fill: #0b0a17; }
+      .stack-dot { fill: #2bd9ff; opacity: 0.12; }
+      .stack-title { fill: #e2e8f0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 22px; font-weight: 900; letter-spacing: 0.5px; }
+      .stack-orbit-path { fill: none; stroke: #2bd9ff; stroke-opacity: 0.28; stroke-width: 1.3; stroke-dasharray: 5 5; }
+      .stack-node-bg { fill: #121124; stroke: #2bd9ff; stroke-width: 1.5; }
+      .stack-node-bg-alt { fill: #121124; stroke: #ff4f8b; stroke-width: 1.5; }
+      .stack-node-txt { fill: #e2e8f0; font-family: ui-monospace, 'Cascadia Code', 'Fira Code', Consolas, monospace; font-size: 12px; font-weight: 800; }
+      .stack-group-lbl { fill: #2bd9ff; font-family: ui-monospace, 'Cascadia Code', 'Fira Code', Consolas, monospace; font-size: 12px; font-weight: 800; }
+      .stack-chip-bg { fill: #14142b; stroke: #2bd9ff; stroke-opacity: 0.55; stroke-width: 1.2; }
+      .stack-chip-txt { fill: #e2e8f0; font-family: ui-monospace, 'Cascadia Code', 'Fira Code', Consolas, monospace; font-size: 13px; font-weight: 800; }
+      .stack-spin-cw { transform-box: fill-box; transform-origin: center; animation: stackSpinCW 28s linear infinite both; }
+      .stack-spin-ccw { transform-box: fill-box; transform-origin: center; animation: stackSpinCCW 22s linear infinite both; }
+      @keyframes stackSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes stackSpinCCW { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+      @media (prefers-reduced-motion: reduce) { .stack-spin-cw, .stack-spin-ccw { animation: none; } }
+    </style>
+    <pattern id="stack-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" class="stack-dot"/>
+    </pattern>
+    <linearGradient id="stack-border-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2bd9ff" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ff4f8b" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="340" rx="18" class="stack-bg"/>
+  <rect width="800" height="340" rx="18" fill="url(#stack-dots)"/>
+  <rect x="1" y="1" width="798" height="338" rx="17" fill="none" stroke="url(#stack-border-grad)" stroke-width="1.5"/>
+
+  <text x="36" y="40" class="stack-title">Tech Stack</text>
+
+  <g transform="translate(255, 185) rotate(-14)">
+    <ellipse cx="0" cy="0" rx="175" ry="56" class="stack-orbit-path"/>
+    <g class="stack-spin-cw">
+      <g transform="translate(175, 0) rotate(14)"><rect x="-24" y="-15" width="48" height="30" rx="8" class="stack-node-bg"/><text x="0" y="4" text-anchor="middle" class="stack-node-txt">C</text></g>
+      <g transform="translate(-175, 0) rotate(14)"><rect x="-28" y="-15" width="56" height="30" rx="8" class="stack-node-bg-alt"/><text x="0" y="4" text-anchor="middle" class="stack-node-txt">C++</text></g>
+    </g>
+  </g>
+
+  <g transform="translate(255, 185) rotate(18)">
+    <ellipse cx="0" cy="0" rx="135" ry="44" class="stack-orbit-path" style="stroke: #ff4f8b;"/>
+    <g class="stack-spin-ccw">
+      <g transform="translate(135, 0) rotate(-18)"><rect x="-36" y="-15" width="72" height="30" rx="8" class="stack-node-bg-alt"/><text x="0" y="4" text-anchor="middle" class="stack-node-txt">Python</text></g>
+      <g transform="translate(-135, 0) rotate(-18)"><rect x="-44" y="-15" width="88" height="30" rx="8" class="stack-node-bg"/><text x="0" y="4" text-anchor="middle" class="stack-node-txt">JavaScript</text></g>
+    </g>
+  </g>
+
+  <g transform="translate(255, 185) rotate(-32)">
+    <ellipse cx="0" cy="0" rx="95" ry="32" class="stack-orbit-path"/>
+    <g class="stack-spin-cw">
+      <g transform="translate(95, 0) rotate(32)"><rect x="-28" y="-15" width="56" height="30" rx="8" class="stack-node-bg"/><text x="0" y="4" text-anchor="middle" class="stack-node-txt">HTML</text></g>
+      <g transform="translate(-95, 0) rotate(32)"><rect x="-24" y="-15" width="48" height="30" rx="8" class="stack-node-bg-alt"/><text x="0" y="4" text-anchor="middle" class="stack-node-txt">CSS</text></g>
+    </g>
+  </g>
+
+  <circle cx="255" cy="185" r="34" fill="#121124" stroke="#2bd9ff" stroke-width="1.8"/>
+  <text x="255" y="182" text-anchor="middle" class="stack-node-txt" style="fill: #2bd9ff;">STACK</text>
+  <text x="255" y="196" text-anchor="middle" class="stack-node-txt" style="font-size: 10px; fill: #ff4f8b;">CORE</text>
+
+  <text x="485" y="76" class="stack-group-lbl">SYSTEMS &amp; SCRIPTING</text>
+  <rect x="485" y="88" width="52" height="32" rx="8" class="stack-chip-bg"/>
+  <text x="511" y="109" text-anchor="middle" class="stack-chip-txt">C</text>
+  <rect x="545" y="88" width="60" height="32" rx="8" class="stack-chip-bg" style="stroke: #ff4f8b;"/>
+  <text x="575" y="109" text-anchor="middle" class="stack-chip-txt">C++</text>
+  <rect x="613" y="88" width="84" height="32" rx="8" class="stack-chip-bg"/>
+  <text x="655" y="109" text-anchor="middle" class="stack-chip-txt">Python</text>
+
+  <text x="485" y="154" class="stack-group-lbl" style="fill: #ff4f8b;">WEB &amp; FRONTEND</text>
+  <rect x="485" y="166" width="112" height="32" rx="8" class="stack-chip-bg" style="stroke: #ff4f8b;"/>
+  <text x="541" y="187" text-anchor="middle" class="stack-chip-txt">JavaScript</text>
+  <rect x="605" y="166" width="68" height="32" rx="8" class="stack-chip-bg"/>
+  <text x="639" y="187" text-anchor="middle" class="stack-chip-txt">HTML</text>
+  <rect x="681" y="166" width="56" height="32" rx="8" class="stack-chip-bg" style="stroke: #ff4f8b;"/>
+  <text x="709" y="187" text-anchor="middle" class="stack-chip-txt">CSS</text>
+
+  <rect x="485" y="220" width="252" height="68" rx="12" fill="#121124" stroke="#2bd9ff" stroke-opacity="0.35" stroke-width="1.2"/>
+  <text x="501" y="246" class="stack-group-lbl">ACTIVE FOCUS</text>
+  <text x="501" y="268" class="stack-chip-txt" style="font-family: system-ui, sans-serif; font-weight: 600; font-size: 13px;">Full stack workflows &amp; open source</text>
+</svg>
