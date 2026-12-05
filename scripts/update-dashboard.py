@@ -10,12 +10,13 @@ if not TOKEN:
 HEADERS = {
     "Authorization": f"Bearer {TOKEN}",
     "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
 }
 USERNAME = "Goblin-24"
 
 
 def fetch_stats():
-    # 1. Fetch all public repos (including forks) and merged PRs via GraphQL
+    # 1. Fetch all public repos (including forks), stars, merged PRs, and yearly commits via GraphQL
     query = """
     query($login: String!) {
       user(login: $login) {
@@ -30,6 +31,10 @@ def fetch_stats():
         pullRequests(states: MERGED) {
           totalCount
         }
+        contributionsCollection {
+          totalCommitContributions
+          restrictedContributionsCount
+        }
       }
     }
     """
@@ -40,10 +45,12 @@ def fetch_stats():
         headers=HEADERS,
         timeout=30,
     )
-    gql = resp.json()
+    if not resp.text.strip():
+        raise RuntimeError(f"Empty GraphQL response (HTTP {resp.status_code})")
 
+    gql = resp.json()
     if "errors" in gql or not gql.get("data") or not gql["data"].get("user"):
-        raise RuntimeError(f"GitHub API error ({resp.status_code}): {gql}")
+        raise RuntimeError(f"GitHub GraphQL error ({resp.status_code}): {gql}")
 
     user_data = gql["data"]["user"]
 
@@ -54,20 +61,23 @@ def fetch_stats():
     )
     prs = user_data["pullRequests"]["totalCount"]
 
-    # 2. Fetch all-time commits across all branches/repos via Commit Search API
+    contrib = user_data["contributionsCollection"]
+    gql_commits = contrib["totalCommitContributions"] + contrib["restrictedContributionsCount"]
+
+    # 2. Fetch all-time commits across all branches/repos via standard Commit Search API
+    commits = gql_commits
     commit_resp = requests.get(
         f"https://github.com:{USERNAME}",
-        headers={
-            "Authorization": f"Bearer {TOKEN}",
-            "Accept": "application/vnd.github.cloak-preview+json",
-        },
+        headers=HEADERS,
         timeout=30,
     )
-    commit_data = commit_resp.json()
-    if commit_resp.status_code != 200 or "total_count" not in commit_data:
-        raise RuntimeError(f"Commit search error ({commit_resp.status_code}): {commit_data}")
-
-    commits = commit_data["total_count"]
+    if commit_resp.status_code == 200 and commit_resp.text.strip():
+        try:
+            commit_data = commit_resp.json()
+            if "total_count" in commit_data:
+                commits = max(gql_commits, commit_data["total_count"])
+        except ValueError:
+            pass  # Safely fall back to GraphQL commit count if search returns non-JSON
 
     return {"commits": commits, "prs": prs, "repos": repos, "stars": stars}
 
