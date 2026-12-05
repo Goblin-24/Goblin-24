@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 68" width="245" height="68">
+  <rect x="1" y="1" width="243" height="66" rx="10" fill="#121124" stroke="#2bd9ff" stroke-width="1.5"/>
+  <rect x="17" y="24" width="26" height="20" rx="3" fill="none" stroke="#2bd9ff" stroke-width="2"/>
+  <path d="M18 26l12 9 12-9" fill="none" stroke="#2bd9ff" stroke-width="2"/>
+  <text x="56" y="30" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="16" font-weight="800">Email</text>
+  <text x="56" y="49" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">nilankargaming1@</text>
+  <text x="218" y="40" fill="#2bd9ff" font-family="ui-monospace, monospace" font-size="16" font-weight="900">&gt;</text>
+</svg>

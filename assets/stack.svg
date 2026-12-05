@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
+  <defs>
+    <style>
+      .bg { fill: #0b0a17; }
+      .sec-title { fill: #f1f5f9; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 22px; font-weight: 900; }
+      .orbit { fill: none; stroke: #2bd9ff; stroke-dasharray: 5 5; stroke-opacity: 0.35; }
+      .orbit-1 { animation: spinCw 38s linear infinite; transform-origin: 270px 165px; }
+      .orbit-2 { animation: spinCcw 28s linear infinite; transform-origin: 270px 165px; }
+      .orbit-3 { animation: spinCw 20s linear infinite; transform-origin: 270px 165px; }
+      .node-txt { fill: #f8fafc; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 800; text-anchor: middle; }
+      .chip-hdr { fill: #ff4f8b; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 12px; font-weight: 800; letter-spacing: 0.8px; }
+      .chip-txt { fill: #f1f5f9; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 13px; font-weight: 800; }
+      @keyframes spinCw { 100% { transform: rotate(360deg); } }
+      @keyframes spinCcw { 100% { transform: rotate(-360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .orbit-1, .orbit-2, .orbit-3 { animation: none; }
+      }
+    </style>
+    <linearGradient id="stack-border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2bd9ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff4f8b" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="320" rx="16" class="bg"/>
+  <rect x="1" y="1" width="798" height="318" rx="15" fill="none" stroke="url(#stack-border)" stroke-width="1.5"/>
+
+  <g class="orbit-1">
+    <ellipse cx="270" cy="165" rx="205" ry="68" class="orbit" transform="rotate(14 270 165)"/>
+    <g transform="translate(72, 165) rotate(-14)">
+      <circle r="24" fill="#121124" stroke="#2bd9ff" stroke-width="1.5"/>
+      <text y="5" class="node-txt">C</text>
+    </g>
+    <g transform="translate(468, 165) rotate(-14)">
+      <circle r="24" fill="#121124" stroke="#ff4f8b" stroke-width="1.5"/>
+      <text y="5" class="node-txt">C++</text>
+    </g>
+  </g>
+
+  <g class="orbit-2">
+    <ellipse cx="270" cy="165" rx="150" ry="50" class="orbit" transform="rotate(-18 270 165)"/>
+    <g transform="translate(128, 165) rotate(18)">
+      <circle r="24" fill="#121124" stroke="#2bd9ff" stroke-width="1.5"/>
+      <text y="5" class="node-txt">JS</text>
+    </g>
+    <g transform="translate(412, 165) rotate(18)">
+      <circle r="24" fill="#121124" stroke="#ff4f8b" stroke-width="1.5"/>
+      <text y="5" class="node-txt">Python</text>
+    </g>
+  </g>
+
+  <g class="orbit-3">
+    <ellipse cx="270" cy="165" rx="95" ry="34" class="orbit" transform="rotate(8 270 165)"/>
+    <g transform="translate(180, 165) rotate(-8)">
+      <circle r="23" fill="#121124" stroke="#2bd9ff" stroke-width="1.5"/>
+      <text y="5" class="node-txt">HTML</text>
+    </g>
+    <g transform="translate(360, 165) rotate(-8)">
+      <circle r="23" fill="#121124" stroke="#ff4f8b" stroke-width="1.5"/>
+      <text y="5" class="node-txt">CSS</text>
+    </g>
+  </g>
+
+  <circle cx="270" cy="165" r="34" fill="#0b0a17" stroke="#f1f5f9" stroke-width="2"/>
+  <text x="270" y="170" class="node-txt">STACK</text>
+
+  <g transform="translate(525, 44)">
+    <text x="0" y="14" class="sec-title">Tech Stack</text>
+
+    <text x="0" y="54" class="chip-hdr">SYSTEMS</text>
+    <rect x="0" y="64" width="64" height="30" rx="8" fill="#121124" stroke="#2bd9ff"/>
+    <text x="26" y="84" class="chip-txt">C</text>
+    <rect x="74" y="64" width="76" height="30" rx="8" fill="#121124" stroke="#ff4f8b"/>
+    <text x="98" y="84" class="chip-txt">C++</text>
+
+    <text x="0" y="124" class="chip-hdr">SCRIPTING</text>
+    <rect x="0" y="134" width="92" height="30" rx="8" fill="#121124" stroke="#2bd9ff"/>
+    <text x="22" y="154" class="chip-txt">Python</text>
+    <rect x="102" y="134" width="122" height="30" rx="8" fill="#121124" stroke="#ff4f8b"/>
+    <text x="122" y="154" class="chip-txt">JavaScript</text>
+
+    <text x="0" y="194" class="chip-hdr">WEB</text>
+    <rect x="0" y="204" width="82" height="30" rx="8" fill="#121124" stroke="#2bd9ff"/>
+    <text x="24" y="224" class="chip-txt">HTML</text>
+    <rect x="92" y="204" width="74" height="30" rx="8" fill="#121124" stroke="#ff4f8b"/>
+    <text x="116" y="224" class="chip-txt">CSS</text>
+  </g>
+</svg>
