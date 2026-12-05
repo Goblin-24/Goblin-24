@@ -3,48 +3,62 @@ import re
 from datetime import datetime, timezone
 import requests
 
-TOKEN = os.environ.get("METRICS_TOKEN")
+TOKEN = os.environ.get("METRICS_TOKEN", "").strip()
 if not TOKEN:
     raise ValueError("METRICS_TOKEN environment variable not set.")
 
-HEADERS = {"Authorization": f"Bearer {TOKEN}"}
+HEADERS = {
+    "Authorization": f"Bearer {TOKEN}",
+    "Accept": "application/vnd.github+json",
+}
 USERNAME = "Goblin-24"
 
 
 def fetch_stats():
     query = """
-    {
-      user(login: "%s") {
+    query($login: String!) {
+      user(login: $login) {
         repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
           totalCount
-          nodes { stargazers { totalCount } }
+          nodes {
+            stargazers {
+              totalCount
+            }
+          }
         }
-        pullRequests(states: MERGED) { totalCount }
+        pullRequests(states: MERGED) {
+          totalCount
+        }
+        contributionsCollection {
+          totalCommitContributions
+          restrictedContributionsCount
+        }
       }
     }
-    """ % USERNAME
+    """
 
-    gql = requests.post(
+    resp = requests.post(
         "https://api.github.com/graphql",
-        json={"query": query},
+        json={"query": query, "variables": {"login": USERNAME}},
         headers=HEADERS,
         timeout=30,
-    ).json()
-    user_data = gql.get("data", {}).get("user", {})
+    )
+    gql = resp.json()
 
-    repos = user_data.get("repositories", {}).get("totalCount", 0)
+    if "errors" in gql or not gql.get("data") or not gql["data"].get("user"):
+        raise RuntimeError(f"GitHub API error ({resp.status_code}): {gql}")
+
+    user_data = gql["data"]["user"]
+
+    repos = user_data["repositories"]["totalCount"]
     stars = sum(
         node["stargazers"]["totalCount"]
-        for node in user_data.get("repositories", {}).get("nodes", [])
+        for node in user_data["repositories"]["nodes"]
     )
-    prs = user_data.get("pullRequests", {}).get("totalCount", 0)
+    prs = user_data["pullRequests"]["totalCount"]
 
-    commit_resp = requests.get(
-        f"https://api.github.com/search/commits?q=author:{USERNAME}",
-        headers={**HEADERS, "Accept": "application/vnd.github.cloak-preview"},
-        timeout=30,
-    ).json()
-    commits = commit_resp.get("total_count", 0)
+    contrib = user_data["contributionsCollection"]
+    commits = contrib["totalCommitContributions"] + contrib["restrictedContributionsCount"]
 
     return {"commits": commits, "prs": prs, "repos": repos, "stars": stars}
 
