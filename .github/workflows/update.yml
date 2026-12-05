@@ -29,7 +29,7 @@ jobs:
 
       - name: Run dashboard update script
         env:
-          METRICS_TOKEN:: ${{ secrets.GITHUB_TOKEN }}
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
         run: python scripts/update-dashboard.py
 
       - name: Commit and push updated SVGs
