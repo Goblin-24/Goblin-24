@@ -2,10 +2,8 @@ name: Update Profile Dashboard
 
 on:
   schedule:
-    # Runs automatically every 12 hour
-    - cron: '0 */12 * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
-    # Allows you to run it manually anytime
 
 permissions:
   contents: write
@@ -22,7 +20,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies (if any)
+      - name: Install dependencies
         run: |
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install requests
