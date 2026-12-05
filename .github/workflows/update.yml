@@ -1,0 +1,40 @@
+name: Update Profile Dashboard
+
+on:
+  schedule:
+    # Runs automatically every 12 hours
+    - cron: '0 */1 * * *'
+  workflow_dispatch:
+    # Allows you to run it manually anytime
+
+permissions:
+  contents: write
+
+jobs:
+  update-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies (if any)
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install requests
+
+      - name: Run dashboard update script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update-dashboard.py
+
+      - name: Commit and push updated SVGs
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add assets/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update dashboard stats" && git push)
