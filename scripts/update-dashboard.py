@@ -7,6 +7,10 @@ TOKEN = os.environ.get("METRICS_TOKEN", "").strip()
 if not TOKEN:
     raise ValueError("METRICS_TOKEN environment variable not set.")
 
+API_HOST = "api.github.com"
+GRAPHQL_URL = "https://" + API_HOST + "/graphql"
+SEARCH_URL = "https://" + API_HOST + "/search/commits"
+
 HEADERS = {
     "Authorization": f"Bearer {TOKEN}",
     "Accept": "application/vnd.github+json",
@@ -16,7 +20,6 @@ USERNAME = "Goblin-24"
 
 
 def fetch_stats():
-    # 1. Fetch all public repos (including forks), stars, merged PRs, and yearly commits via GraphQL
     query = """
     query($login: String!) {
       user(login: $login) {
@@ -40,17 +43,17 @@ def fetch_stats():
     """
 
     resp = requests.post(
-        "https://github.com",
+        GRAPHQL_URL,
         json={"query": query, "variables": {"login": USERNAME}},
         headers=HEADERS,
         timeout=30,
     )
-    if not resp.text.strip():
-        raise RuntimeError(f"Empty GraphQL response (HTTP {resp.status_code})")
+    if resp.status_code != 200 or not resp.text.strip():
+        raise RuntimeError(f"GraphQL HTTP {resp.status_code}: {resp.text[:200]}")
 
     gql = resp.json()
     if "errors" in gql or not gql.get("data") or not gql["data"].get("user"):
-        raise RuntimeError(f"GitHub GraphQL error ({resp.status_code}): {gql}")
+        raise RuntimeError(f"GitHub GraphQL error: {gql}")
 
     user_data = gql["data"]["user"]
 
@@ -64,10 +67,10 @@ def fetch_stats():
     contrib = user_data["contributionsCollection"]
     gql_commits = contrib["totalCommitContributions"] + contrib["restrictedContributionsCount"]
 
-    # 2. Fetch all-time commits across all branches/repos via standard Commit Search API
     commits = gql_commits
     commit_resp = requests.get(
-        f"https://github.com:{USERNAME}",
+        SEARCH_URL,
+        params={"q": f"author:{USERNAME}"},
         headers=HEADERS,
         timeout=30,
     )
@@ -77,7 +80,7 @@ def fetch_stats():
             if "total_count" in commit_data:
                 commits = max(gql_commits, commit_data["total_count"])
         except ValueError:
-            pass  # Safely fall back to GraphQL commit count if search returns non-JSON
+            pass
 
     return {"commits": commits, "prs": prs, "repos": repos, "stars": stars}
 
