@@ -15,10 +15,11 @@ USERNAME = "Goblin-24"
 
 
 def fetch_stats():
+    # 1. Fetch all public repos (including forks) and merged PRs via GraphQL
     query = """
     query($login: String!) {
       user(login: $login) {
-        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+        repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC) {
           totalCount
           nodes {
             stargazers {
@@ -29,16 +30,12 @@ def fetch_stats():
         pullRequests(states: MERGED) {
           totalCount
         }
-        contributionsCollection {
-          totalCommitContributions
-          restrictedContributionsCount
-        }
       }
     }
     """
 
     resp = requests.post(
-        "https://api.github.com/graphql",
+        "https://github.com",
         json={"query": query, "variables": {"login": USERNAME}},
         headers=HEADERS,
         timeout=30,
@@ -57,8 +54,20 @@ def fetch_stats():
     )
     prs = user_data["pullRequests"]["totalCount"]
 
-    contrib = user_data["contributionsCollection"]
-    commits = contrib["totalCommitContributions"] + contrib["restrictedContributionsCount"]
+    # 2. Fetch all-time commits across all branches/repos via Commit Search API
+    commit_resp = requests.get(
+        f"https://github.com:{USERNAME}",
+        headers={
+            "Authorization": f"Bearer {TOKEN}",
+            "Accept": "application/vnd.github.cloak-preview+json",
+        },
+        timeout=30,
+    )
+    commit_data = commit_resp.json()
+    if commit_resp.status_code != 200 or "total_count" not in commit_data:
+        raise RuntimeError(f"Commit search error ({commit_resp.status_code}): {commit_data}")
+
+    commits = commit_data["total_count"]
 
     return {"commits": commits, "prs": prs, "repos": repos, "stars": stars}
 
