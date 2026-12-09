@@ -44,6 +44,6 @@
     <text x="260" y="182" class="stat-val" id="stat-stars" font-size="26">2</text>
     <text x="260" y="202" class="stat-lbl">TOTAL STARS</text>
 
-    <text x="442" y="202" class="stat-date" id="stat-updated">Last verified: December 08, 2026</text>
+    <text x="442" y="202" class="stat-date" id="stat-updated">Last verified: December 09, 2026</text>
   </g>
 </svg>
